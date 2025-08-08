@@ -20,6 +20,7 @@ public class ExitGate extends Gate {
             ticket.getPricingStrategy().calculatePrice(ticket)
         );
         updateParkingSpotStatus(parkingSpot);
+        ParkingLot.getInstance().removeActiveTicket(ticket);
         System.out.println("vehicle exited: " + ticket.getVehicle().getNumberPlate());
     }
 

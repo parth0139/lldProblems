@@ -1,6 +1,7 @@
-package com.fininfra.contexts.constants;
+package com.fininfra.contexts;
 
-import com.fininfra.contexts.PaymentsConstant;
+import com.fininfra.contexts.constants.PaymentsConstant;
+import com.fininfra.contexts.constants.PriceStrategyConstant;
 import com.fininfra.contexts.impl.Location;
 import com.fininfra.contexts.impl.ParkingFloor;
 import com.fininfra.contexts.impl.ParkingLot;
@@ -20,15 +21,20 @@ public class ParkingLotRunner {
       ParkingLot.init();
       ParkingLot parkingLot= ParkingLot.getInstance();
 
-      ParkingFloor floor= new ParkingFloor(1);
-      floor.addAvailableSpots(new TwoWheelerSpot(1,1, new Location(1, 1)));
-      floor.addAvailableSpots(new TwoWheelerSpot(1,2, new Location(1, 3)));
-      floor.addAvailableSpots(new FourWheelerSpot(1,3, new Location(1, 5)));
-      floor.addAvailableSpots(new FourWheelerSpot(1,4, new Location(1, 9)));
-      floor.addAvailableSpots(new HeavyVehiclesSpot(1,5,new Location(2,1)));
-      floor.addAvailableSpots(new HeavyVehiclesSpot(1,6,new Location(2,5)));
+      ParkingFloor floor1= new ParkingFloor(1);
+      floor1.addAvailableSpots(new TwoWheelerSpot(1,1, new Location(1, 1)));
+      floor1.addAvailableSpots(new TwoWheelerSpot(1,2, new Location(1, 3)));
+      floor1.addAvailableSpots(new FourWheelerSpot(1,3, new Location(1, 5)));
+      floor1.addAvailableSpots(new FourWheelerSpot(1,4, new Location(1, 9)));
+      floor1.addAvailableSpots(new HeavyVehiclesSpot(1,5,new Location(2,1)));
+      floor1.addAvailableSpots(new HeavyVehiclesSpot(1,6,new Location(2,5)));
 
-      parkingLot.addParkingFloor(floor);
+      parkingLot.addParkingFloor(floor1);
+
+      ParkingFloor floor2= new ParkingFloor(2);
+      floor2.addAvailableSpots(new FourWheelerSpot(2,1, new Location(1, 1)));
+
+      parkingLot.addParkingFloor(floor2);
 
       parkingLot.addEntranceGate(new EntranceGate(1, new Location(0, 0)));
       parkingLot.addEntranceGate(new EntranceGate(2, new Location(10, 0)));
@@ -52,6 +58,11 @@ public class ParkingLotRunner {
 
       car2Ticket = entranceGate1.parkVehicle(car2, PricingFactory.getPriceStrategy(PriceStrategyConstant.DAILY));
 
+      exitGate.vehicleExit(jeepTicket, PaymentFactory.getPaymentStrategy(PaymentsConstant.PAYTM));
+
+      parkingLot.getActiveTickets().keySet().stream().map(
+              ticket -> parkingLot.getActiveTickets().get(ticket).getVehicle().getNumberPlate()
+        ).forEach(System.out::println);
 
    }
 }

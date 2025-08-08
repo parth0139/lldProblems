@@ -24,6 +24,7 @@ public class Ticket {
         this.entryGate = entryGate;
         this.pricingStrategy = strategy;
 
+        ParkingLot.getInstance().addActiveTicket(this);
         System.out.println("Ticket generated");
     }
 

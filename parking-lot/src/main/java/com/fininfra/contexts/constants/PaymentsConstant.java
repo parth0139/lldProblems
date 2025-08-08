@@ -1,4 +1,4 @@
-package com.fininfra.contexts;
+package com.fininfra.contexts.constants;
 
 public class PaymentsConstant {
     public static final String CASH = "CASH";

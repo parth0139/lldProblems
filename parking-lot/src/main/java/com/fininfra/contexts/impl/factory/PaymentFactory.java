@@ -1,6 +1,6 @@
 package com.fininfra.contexts.impl.factory;
 
-import com.fininfra.contexts.PaymentsConstant;
+import com.fininfra.contexts.constants.PaymentsConstant;
 import com.fininfra.contexts.impl.payments.CashPayment;
 import com.fininfra.contexts.impl.payments.Gpay;
 import com.fininfra.contexts.impl.payments.Paytm;

@@ -3,12 +3,12 @@ package com.fininfra.contexts.intf;
 import com.fininfra.contexts.impl.Location;
 
 public abstract class ParkingSpot {
-    int floorId;
-    int slotNumber;
-    Location location;
-    VehicleType slotType;
-    boolean isOccupied;
-    Vehicle vehicle;
+    protected int floorId;
+    protected int slotNumber;
+    protected Location location;
+    protected VehicleType slotType;
+    protected boolean isOccupied;
+    protected Vehicle vehicle;
 
     protected ParkingSpot(int floor, int slotNumber, VehicleType slotType, Location location) {
         this.floorId = floor;

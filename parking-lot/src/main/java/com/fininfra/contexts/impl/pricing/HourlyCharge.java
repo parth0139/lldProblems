@@ -33,7 +33,7 @@ public class HourlyCharge extends PricingStrategy {
         Instant startInstant = startTimestamp.toInstant();
         Instant endInstant = endTimestamp.toInstant();
 
-        return ChronoUnit.HOURS.between(startInstant, endInstant);
+        return ChronoUnit.HOURS.between(startInstant, endInstant)+1;
     }
 
 }

@@ -4,18 +4,22 @@ import com.fininfra.contexts.impl.gates.EntranceGate;
 import com.fininfra.contexts.impl.gates.ExitGate;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ParkingLot {
     private static ParkingLot instance;
-    List<ParkingFloor> parkingFloors;
-    List<EntranceGate> entranceGates;
-    List<ExitGate> exitGates;
+    private List<ParkingFloor> parkingFloors;
+    private List<EntranceGate> entranceGates;
+    private List<ExitGate> exitGates;
+    private Map<String, Ticket> activeTickets;
 
     private ParkingLot() {
        this.parkingFloors = new ArrayList<>();
        this.entranceGates = new ArrayList<>();
        this.exitGates = new ArrayList<>();
+       this.activeTickets = new HashMap<>();
     }
 
     public static void init() {
@@ -67,4 +71,38 @@ public class ParkingLot {
         throw new RuntimeException("Exit Gate with id: "+gateId+" not found");
     }
 
+    public static void setInstance(ParkingLot instance) {
+        ParkingLot.instance = instance;
+    }
+
+    public void setParkingFloors(List<ParkingFloor> parkingFloors) {
+        this.parkingFloors = parkingFloors;
+    }
+
+    public List<EntranceGate> getEntranceGates() {
+        return entranceGates;
+    }
+
+    public void setEntranceGates(List<EntranceGate> entranceGates) {
+        this.entranceGates = entranceGates;
+    }
+
+    public List<ExitGate> getExitGates() {
+        return exitGates;
+    }
+
+    public void setExitGates(List<ExitGate> exitGates) {
+        this.exitGates = exitGates;
+    }
+
+    public Map<String, Ticket> getActiveTickets() {
+        return activeTickets;
+    }
+
+    public void addActiveTicket(Ticket ticket) {
+        this.activeTickets.put(ticket.getTicketNumber(), ticket);
+    }
+    public void removeActiveTicket(Ticket ticket) {
+        this.activeTickets.remove(ticket.getTicketNumber());
+    }
 }
